@@ -38,8 +38,8 @@
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 22px 44px -26px rgba(37, 99, 235, 0.30);
   --shadow-lg: 0 30px 70px -30px rgba(37, 99, 235, 0.35), 0 8px 20px -12px rgba(15, 23, 42, 0.18);
-  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Noto Serif CJK KR", "NanumMyeongjo", "Liberation Serif", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", "Liberation Sans", Arial, "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Noto Serif CJK KR", "NanumMyeongjo", "Liberation Serif", "Noto Serif CJK SC", "Noto Serif Devanagari", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", "Liberation Sans", Arial, "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
@@ -213,19 +213,67 @@ button { cursor: pointer; }
 
 .lang-switch {
   display: inline-flex;
+  align-items: center;
+  gap: 4px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
-  overflow: hidden;
+  border-radius: 10px;
   background: var(--surface);
-  padding: 2px;
-  gap: 2px;
+  padding: 2px 4px 2px 7px;
 }
-.lang-btn {
-  border: 0; background: transparent; padding: 4px 9px;
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted);
+.lang-glyph { font-size: 12px; line-height: 1; opacity: 0.8; }
+.lang-select {
+  border: 0;
+  background: transparent;
+  padding: 4px 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
   border-radius: 7px;
+  min-height: 28px;
+  max-width: 96px;
+  cursor: pointer;
 }
-.lang-btn[aria-pressed="true"] { background: var(--ink); color: #ffffff; }
+.lang-select:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+/* U.S. federal tax badge — top bar (always visible) and in-page pill */
+.us-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 3px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  color: var(--blue-dark);
+  background: var(--blue-soft);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  align-self: flex-start;
+}
+.us-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: var(--blue-dark);
+  background: var(--blue-soft);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* ---------- Buttons & form controls ---------- */
 .btn {
@@ -1027,4 +1075,17 @@ table.ledger .date { font-family: var(--mono); font-size: 12px; white-space: now
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- v2: 6-language selector & U.S. tax badge (mobile) ---------- */
+@media (max-width: 720px) {
+  .topbar-inner { gap: 8px; }
+  .brand { min-width: 0; }
+  .brand-text { min-width: 0; }
+  .brand-name { white-space: nowrap; }
+  .us-badge { font-size: 9px; padding: 1px 6px; max-width: 170px; margin-top: 2px; letter-spacing: 0.01em; }
+  .us-pill { font-size: 10.5px; padding: 3px 9px; margin-top: 8px; }
+  .lang-switch { padding: 2px 2px 2px 5px; gap: 2px; }
+  .lang-select { min-height: 36px; font-size: 12.5px; max-width: 78px; padding: 4px 0; }
+  .top-actions { gap: 8px; }
 }

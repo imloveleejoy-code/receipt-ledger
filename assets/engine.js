@@ -31,31 +31,307 @@
   var CURRENCY_SYMBOLS = { USD: '$', EUR: '€', GBP: '£', KRW: '₩' };
 
   var LABELS = {
-    category: {
-      en: { software: 'Software / Subscriptions', shopping: 'Shopping / Hardware', travel: 'Travel / Transit', bills: 'Bills / Utilities', refund: 'Refunds / Returns', other: 'Uncategorized' },
-      ko: { software: '구독 / 소프트웨어', shopping: '쇼핑 / 하드웨어', travel: '여행 / 교통', bills: '생활 / 공과금', refund: '환불 / 반품', other: '미분류' }
+  "category": {
+    "en": {
+      "software": "Software / Subscriptions",
+      "shopping": "Shopping / Hardware",
+      "travel": "Travel / Transit",
+      "bills": "Bills / Utilities",
+      "refund": "Refunds / Returns",
+      "other": "Uncategorized"
     },
-    tax: {
-      en: { office_supplies: 'Office / Supplies', software: 'Software / Subscriptions', equipment: 'Equipment / Tools', travel: 'Travel / Mileage', utilities_phone: 'Utilities / Phone', fees_services: 'Fees / Services', refund_return: 'Refund / Return', personal_exclude: 'Personal / Exclude', needs_review: 'Needs Review' },
-      ko: { office_supplies: '사무용품 / 소모품', software: '소프트웨어 / 구독', equipment: '장비 / 공구', travel: '여행 / 이동', utilities_phone: '공과금 / 통신', fees_services: '수수료 / 용역', refund_return: '환불 / 반품', personal_exclude: '개인 지출 / 제외', needs_review: '확인 필요' }
+    "ko": {
+      "software": "구독 / 소프트웨어",
+      "shopping": "쇼핑 / 하드웨어",
+      "travel": "여행 / 교통",
+      "bills": "생활 / 공과금",
+      "refund": "환불 / 반품",
+      "other": "미분류"
     },
-    status: {
-      en: { complete: 'Complete', missing: 'Missing / Needs more', duplicate_excluded: 'Duplicate — excluded', personal_excluded: 'Personal — excluded' },
-      ko: { complete: '완비', missing: '누락 · 추가 필요', duplicate_excluded: '중복 제외', personal_excluded: '개인 지출 제외' }
+    "zh": {
+      "software": "软件 / 订阅",
+      "shopping": "购物 / 硬件",
+      "travel": "旅行 / 交通",
+      "bills": "生活 / 水电煤",
+      "refund": "退款 / 退货",
+      "other": "未分类"
     },
-    cadence: {
-      en: { weekly: 'Weekly', monthly: 'Monthly', quarterly: 'Quarterly', semiannual: 'Every 6 months', annual: 'Annual' },
-      ko: { weekly: '매주', monthly: '매월', quarterly: '분기', semiannual: '반기', annual: '매년' }
+    "hi": {
+      "software": "सॉफ़्टवेयर / सदस्यताएँ",
+      "shopping": "खरीदारी / हार्डवेयर",
+      "travel": "यात्रा / परिवहन",
+      "bills": "बिल / उपयोगिताएँ",
+      "refund": "रिफ़ंड / वापसी",
+      "other": "बिना श्रेणी"
     },
-    deadline: {
-      en: { soon: 'Due soon', expired: 'Expired', active: 'Open', unknown: 'Not stated' },
-      ko: { soon: '기한 임박', expired: '기한 만료', active: '진행 중', unknown: '미확인' }
+    "fr": {
+      "software": "Logiciels / Abonnements",
+      "shopping": "Achats / Matériel",
+      "travel": "Voyage / Transports",
+      "bills": "Factures / Services",
+      "refund": "Remboursements / Retours",
+      "other": "Non classé"
     },
-    flag: {
-      en: { subscription: 'Subscription', duplicate: 'Duplicate charge', math_mismatch: 'Total mismatch', price_increase: 'Price increase', refund: 'Refund', unverified: 'Unverified', deadline_soon: 'Deadline soon', deadline_expired: 'Deadline expired' },
-      ko: { subscription: '구독', duplicate: '중복 청구', math_mismatch: '합계 불일치', price_increase: '가격 인상', refund: '환불', unverified: '확인 불가', deadline_soon: '기한 임박', deadline_expired: '기한 만료' }
+    "es": {
+      "software": "Software / Suscripciones",
+      "shopping": "Compras / Hardware",
+      "travel": "Viaje / Transporte",
+      "bills": "Facturas / Servicios",
+      "refund": "Reembolsos / Devoluciones",
+      "other": "Sin categoría"
     }
-  };
+  },
+  "tax": {
+    "en": {
+      "office_supplies": "Office / Supplies",
+      "software": "Software / Subscriptions",
+      "equipment": "Equipment / Tools",
+      "travel": "Travel / Mileage",
+      "utilities_phone": "Utilities / Phone",
+      "fees_services": "Fees / Services",
+      "refund_return": "Refund / Return",
+      "personal_exclude": "Personal / Exclude",
+      "needs_review": "Needs Review"
+    },
+    "ko": {
+      "office_supplies": "사무용품 / 소모품",
+      "software": "소프트웨어 / 구독",
+      "equipment": "장비 / 공구",
+      "travel": "여행 / 이동",
+      "utilities_phone": "공과금 / 통신",
+      "fees_services": "수수료 / 용역",
+      "refund_return": "환불 / 반품",
+      "personal_exclude": "개인 지출 / 제외",
+      "needs_review": "확인 필요"
+    },
+    "zh": {
+      "office_supplies": "办公 / 耗材",
+      "software": "软件 / 订阅",
+      "equipment": "设备 / 工具",
+      "travel": "旅行 / 里程",
+      "utilities_phone": "水电煤 / 电话",
+      "fees_services": "手续费 / 服务费",
+      "refund_return": "退款 / 退货",
+      "personal_exclude": "个人支出 / 排除",
+      "needs_review": "需要核对"
+    },
+    "hi": {
+      "office_supplies": "कार्यालय / सामग्री",
+      "software": "सॉफ़्टवेयर / सदस्यताएँ",
+      "equipment": "उपकरण / औज़ार",
+      "travel": "यात्रा / माइलेज",
+      "utilities_phone": "उपयोगिताएँ / फ़ोन",
+      "fees_services": "शुल्क / सेवाएँ",
+      "refund_return": "रिफ़ंड / वापसी",
+      "personal_exclude": "व्यक्तिगत / शामिल नहीं",
+      "needs_review": "समीक्षा आवश्यक"
+    },
+    "fr": {
+      "office_supplies": "Bureau / Fournitures",
+      "software": "Logiciels / Abonnements",
+      "equipment": "Équipement / Outils",
+      "travel": "Voyage / Kilométrage",
+      "utilities_phone": "Services / Téléphone",
+      "fees_services": "Frais / Services",
+      "refund_return": "Remboursement / Retour",
+      "personal_exclude": "Personnel / Exclu",
+      "needs_review": "À vérifier"
+    },
+    "es": {
+      "office_supplies": "Oficina / Suministros",
+      "software": "Software / Suscripciones",
+      "equipment": "Equipo / Herramientas",
+      "travel": "Viaje / Millaje",
+      "utilities_phone": "Servicios / Teléfono",
+      "fees_services": "Tarifas / Servicios",
+      "refund_return": "Reembolso / Devolución",
+      "personal_exclude": "Personal / Excluir",
+      "needs_review": "Por revisar"
+    }
+  },
+  "status": {
+    "en": {
+      "complete": "Complete",
+      "missing": "Missing / Needs more",
+      "duplicate_excluded": "Duplicate — excluded",
+      "personal_excluded": "Personal — excluded"
+    },
+    "ko": {
+      "complete": "완비",
+      "missing": "누락 · 추가 필요",
+      "duplicate_excluded": "중복 제외",
+      "personal_excluded": "개인 지출 제외"
+    },
+    "zh": {
+      "complete": "齐全",
+      "missing": "缺失 · 需补充",
+      "duplicate_excluded": "重复 — 已排除",
+      "personal_excluded": "个人 — 已排除"
+    },
+    "hi": {
+      "complete": "पूर्ण",
+      "missing": "अधूरा · और चाहिए",
+      "duplicate_excluded": "डुप्लिकेट — शामिल नहीं",
+      "personal_excluded": "व्यक्तिगत — शामिल नहीं"
+    },
+    "fr": {
+      "complete": "Complet",
+      "missing": "Manquant / À compléter",
+      "duplicate_excluded": "Doublon — exclu",
+      "personal_excluded": "Personnel — exclu"
+    },
+    "es": {
+      "complete": "Completo",
+      "missing": "Falta / Incompleto",
+      "duplicate_excluded": "Duplicado — excluido",
+      "personal_excluded": "Personal — excluido"
+    }
+  },
+  "cadence": {
+    "en": {
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "quarterly": "Quarterly",
+      "semiannual": "Every 6 months",
+      "annual": "Annual"
+    },
+    "ko": {
+      "weekly": "매주",
+      "monthly": "매월",
+      "quarterly": "분기",
+      "semiannual": "반기",
+      "annual": "매년"
+    },
+    "zh": {
+      "weekly": "每周",
+      "monthly": "每月",
+      "quarterly": "每季度",
+      "semiannual": "每半年",
+      "annual": "每年"
+    },
+    "hi": {
+      "weekly": "साप्ताहिक",
+      "monthly": "मासिक",
+      "quarterly": "त्रैमासिक",
+      "semiannual": "हर 6 महीने",
+      "annual": "वार्षिक"
+    },
+    "fr": {
+      "weekly": "Hebdomadaire",
+      "monthly": "Mensuel",
+      "quarterly": "Trimestriel",
+      "semiannual": "Semestriel",
+      "annual": "Annuel"
+    },
+    "es": {
+      "weekly": "Semanal",
+      "monthly": "Mensual",
+      "quarterly": "Trimestral",
+      "semiannual": "Semestral",
+      "annual": "Anual"
+    }
+  },
+  "deadline": {
+    "en": {
+      "soon": "Due soon",
+      "expired": "Expired",
+      "active": "Open",
+      "unknown": "Not stated"
+    },
+    "ko": {
+      "soon": "기한 임박",
+      "expired": "기한 만료",
+      "active": "진행 중",
+      "unknown": "미확인"
+    },
+    "zh": {
+      "soon": "即将到期",
+      "expired": "已过期",
+      "active": "进行中",
+      "unknown": "未说明"
+    },
+    "hi": {
+      "soon": "जल्द देय",
+      "expired": "समाप्त",
+      "active": "खुला",
+      "unknown": "उल्लेख नहीं"
+    },
+    "fr": {
+      "soon": "Bientôt dû",
+      "expired": "Expiré",
+      "active": "En cours",
+      "unknown": "Non indiqué"
+    },
+    "es": {
+      "soon": "Por vencer",
+      "expired": "Vencido",
+      "active": "Abierto",
+      "unknown": "No indicado"
+    }
+  },
+  "flag": {
+    "en": {
+      "subscription": "Subscription",
+      "duplicate": "Duplicate charge",
+      "math_mismatch": "Total mismatch",
+      "price_increase": "Price increase",
+      "refund": "Refund",
+      "unverified": "Unverified",
+      "deadline_soon": "Deadline soon",
+      "deadline_expired": "Deadline expired"
+    },
+    "ko": {
+      "subscription": "구독",
+      "duplicate": "중복 청구",
+      "math_mismatch": "합계 불일치",
+      "price_increase": "가격 인상",
+      "refund": "환불",
+      "unverified": "확인 불가",
+      "deadline_soon": "기한 임박",
+      "deadline_expired": "기한 만료"
+    },
+    "zh": {
+      "subscription": "订阅",
+      "duplicate": "重复扣款",
+      "math_mismatch": "总额不符",
+      "price_increase": "价格上涨",
+      "refund": "退款",
+      "unverified": "无法核实",
+      "deadline_soon": "即将到期",
+      "deadline_expired": "期限已过"
+    },
+    "hi": {
+      "subscription": "सदस्यता",
+      "duplicate": "डुप्लिकेट शुल्क",
+      "math_mismatch": "कुल मेल नहीं",
+      "price_increase": "मूल्य वृद्धि",
+      "refund": "रिफ़ंड",
+      "unverified": "असत्यापित",
+      "deadline_soon": "समय-सीमा निकट",
+      "deadline_expired": "समय-सीमा बीती"
+    },
+    "fr": {
+      "subscription": "Abonnement",
+      "duplicate": "Doublon",
+      "math_mismatch": "Total incohérent",
+      "price_increase": "Hausse de prix",
+      "refund": "Remboursement",
+      "unverified": "Non vérifié",
+      "deadline_soon": "Délai proche",
+      "deadline_expired": "Délai dépassé"
+    },
+    "es": {
+      "subscription": "Suscripción",
+      "duplicate": "Cargo duplicado",
+      "math_mismatch": "Total no coincide",
+      "price_increase": "Subida de precio",
+      "refund": "Reembolso",
+      "unverified": "Sin verificar",
+      "deadline_soon": "Plazo próximo",
+      "deadline_expired": "Plazo vencido"
+    }
+  }
+};
 
   // ---------------------------------------------------------------------------
   // Hashing (sync SHA-256) and canonical JSON
@@ -1390,7 +1666,7 @@
 
   function taxPacketCSV(packet, opts) {
     opts = opts || {};
-    var lang = opts.lang === 'ko' ? 'ko' : 'en';
+    var lang = LABELS.tax[opts.lang] ? opts.lang : 'en';
     var header = ['No', 'Date', 'Merchant', 'Description', 'Order ID', 'Amount', 'Currency', 'Tax Category', 'Tax Category Label', 'Evidence Status', 'Evidence Status Label', 'Memo', 'Included In Total', 'Flags', 'Duplicate Role', 'Unverified Fields', 'Source'];
     var lines = [header.map(csvEscape).join(',')];
     packet.rows.forEach(function (r) {
