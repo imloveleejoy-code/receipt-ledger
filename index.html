@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#2563eb">
-  <meta name="description" content="Free, no-sign-up receipt, subscription, and return-deadline organiser with a US tax evidence packet (Schedule C reference, Form 1040-X / Form 911 TAS guides). 100% in-browser, $0, nothing leaves your browser.">
-  <title>Receipt Ledger — hidden receipts &amp; subscriptions</title>
+  <meta name="description" content="Receipt Ledger — U.S. Tax &amp; Receipt Organizer: free, no-sign-up receipt, subscription and return-deadline organiser with a U.S. federal tax evidence packet (IRS Schedule C reference, Form 1040-X / Form 911 TAS guides) in 6 languages (EN / KO / ZH / HI / FR / ES). 100% in your browser, $0, nothing leaves your browser.">
+  <title>Receipt Ledger — U.S. Tax &amp; Receipt Organizer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e5a4a'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='%23fffdf8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -20,7 +20,8 @@
           <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="brand-text">
             <span class="brand-name">Receipt Ledger</span>
-            <span class="brand-sub" data-i18n="brandSub">Hidden receipts · subscriptions · tax evidence</span>
+            <span class="brand-sub" data-i18n="brandSub">U.S. Tax &amp; Receipt Organizer · hidden receipts · subscriptions</span>
+            <span class="us-badge" data-i18n="usBadge">🇺🇸 U.S. Federal Tax · IRS Rules</span>
           </span>
         </div>
 
@@ -33,8 +34,15 @@
           </span>
           <button type="button" class="btn btn-outline btn-sm" id="addDataBtn" data-action="open-import" data-import="files" data-i18n="addData">＋ Data</button>
           <div class="lang-switch" role="group" aria-label="Language">
-            <button type="button" class="lang-btn" data-lang="ko">KO</button>
-            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <span class="lang-glyph" aria-hidden="true">🌐</span>
+            <select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langLabel">
+              <option value="en" lang="en">EN</option>
+              <option value="ko" lang="ko">KO</option>
+              <option value="zh" lang="zh-CN">中文</option>
+              <option value="hi" lang="hi">हिन्दी</option>
+              <option value="fr" lang="fr">FR</option>
+              <option value="es" lang="es">ES</option>
+            </select>
           </div>
         </div>
       </div>
@@ -45,7 +53,7 @@
     <footer class="footer">
       <div class="footer-inner">
         <p class="footer-strong" data-i18n="footerPrivacy">Everything runs inside this browser. Files, text, and notes are never sent to a server.</p>
-        <p class="footer-note" data-i18n="footerDisclaimer">General information organiser — not tax, legal, or accounting advice. Confirm with the IRS/TAS or a qualified tax professional (CPA/EA/LITC) before filing or submitting.</p>
+        <p class="footer-note" data-i18n="footerDisclaimer">General information organiser for U.S. federal tax (IRS) — not tax, legal, or accounting advice. Other countries’ tax rules do not apply. Confirm with the IRS/TAS or a qualified tax professional (CPA/EA/LITC) before filing or submitting.</p>
       </div>
     </footer>
   </div>
@@ -56,42 +64,42 @@
     <div class="modal-card" role="document">
       <header class="modal-head">
         <div>
-          <h2 id="importTitle" data-i18n="importTitle">Add receipts</h2>
-          <p class="modal-sub" data-i18n="importSub">Files are read only in this browser. No upload, no transfer.</p>
+          <h2 id="importTitle" data-i18n="imp.title">Add receipts</h2>
+          <p class="modal-sub" data-i18n="imp.sub">Files are read only in this browser. No upload, no transfer.</p>
         </div>
         <button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button>
       </header>
 
       <div class="seg" id="importTabs" role="tablist">
-        <button type="button" class="seg-btn is-active" data-action="import-tab" data-import-tab="sample" role="tab" aria-selected="true" data-i18n="importTabSample">Sample</button>
-        <button type="button" class="seg-btn" data-action="import-tab" data-import-tab="files" role="tab" aria-selected="false" data-i18n="importTabFiles">Files</button>
-        <button type="button" class="seg-btn" data-action="import-tab" data-import-tab="paste" role="tab" aria-selected="false" data-i18n="importTabPaste">Paste</button>
+        <button type="button" class="seg-btn is-active" data-action="import-tab" data-import-tab="sample" role="tab" aria-selected="true" data-i18n="imp.tabSample">Sample</button>
+        <button type="button" class="seg-btn" data-action="import-tab" data-import-tab="files" role="tab" aria-selected="false" data-i18n="imp.tabFiles">Files</button>
+        <button type="button" class="seg-btn" data-action="import-tab" data-import-tab="paste" role="tab" aria-selected="false" data-i18n="imp.tabPaste">Paste</button>
       </div>
 
       <div class="import-panel" data-import-panel="sample">
-        <p class="help" data-i18n="sampleHelp">Load 20 fictional receipts from 2024–2026 (recurring subscriptions, a duplicate charge, a total mismatch, a refund, return/warranty windows) to try everything in 3 seconds. Example data, not real personal information.</p>
-        <button type="button" class="btn btn-primary btn-block" id="modalSampleBtn" data-action="load-sample" data-i18n="loadSample">Load sample data</button>
+        <p class="help" data-i18n="imp.sampleHelp">Load 20 fictional receipts from 2024–2026 (recurring subscriptions, a duplicate charge, a total mismatch, a refund, return/warranty windows) to try everything in 3 seconds. Example data, not real personal information.</p>
+        <button type="button" class="btn btn-primary btn-block" id="modalSampleBtn" data-action="load-sample" data-i18n="imp.loadSample">Load sample data</button>
       </div>
 
       <div class="import-panel" data-import-panel="files" hidden>
         <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop files or browse" data-action="browse-files">
           <div class="dropzone-glyph" aria-hidden="true"><span></span></div>
-          <p class="dropzone-title" data-i18n="dropTitle">Drop receipt files here, or</p>
-          <p class="dropzone-sub" data-i18n="dropSub">.eml · .txt · .csv · .html · multiple files allowed</p>
-          <button type="button" class="btn btn-outline btn-sm" id="browseBtn" data-action="browse-files" data-i18n="browseFiles">Choose files</button>
+          <p class="dropzone-title" data-i18n="imp.dropTitle">Drop receipt files here, or</p>
+          <p class="dropzone-sub" data-i18n="imp.dropSub">.eml · .txt · .csv · .html · multiple files allowed</p>
+          <button type="button" class="btn btn-outline btn-sm" id="browseBtn" data-action="browse-files" data-i18n="imp.browseFiles">Choose files</button>
           <input type="file" id="fileInput" multiple hidden accept=".eml,.txt,.csv,.html,.htm,text/plain,text/html,text/csv,message/rfc822">
         </div>
-        <p class="help" data-i18n="dropHelp">Supports raw .eml emails, text receipts, order CSV exports, and HTML receipts. Encrypted PDFs and scanned images (OCR) are not supported.</p>
+        <p class="help" data-i18n="imp.dropHelp">Supports raw .eml emails, text receipts, order CSV exports, and HTML receipts. Encrypted PDFs and scanned images (OCR) are not supported.</p>
       </div>
 
       <div class="import-panel" data-import-panel="paste" hidden>
-        <label class="field-label" for="pasteInput" data-i18n="pasteLabel">Paste a receipt or email body</label>
-        <textarea id="pasteInput" class="textarea" rows="8" spellcheck="false" placeholder="e.g.&#10;From: CloudVault Storage <billing@cloudvault.example>&#10;Subject: Your receipt&#10;Date: 2026-12-10&#10;Merchant: CloudVault Storage&#10;Total: $11.99"></textarea>
+        <label class="field-label" for="pasteInput" data-i18n="imp.pasteLabel">Paste a receipt or email body</label>
+        <textarea id="pasteInput" class="textarea" rows="8" spellcheck="false" placeholder="e.g.&#10;From: CloudVault Storage <billing@cloudvault.example>&#10;Subject: Your receipt&#10;Date: 2026-12-10&#10;Merchant: CloudVault Storage&#10;Total: $11.99" data-i18n-placeholder="imp.pastePlaceholder"></textarea>
         <div class="row-end">
-          <button type="button" class="btn btn-ghost btn-sm" id="pasteExampleBtn" data-action="paste-example" data-i18n="pasteExample">Insert example</button>
-          <button type="button" class="btn btn-primary" id="pasteBtn" data-action="paste-parse" data-i18n="pasteParse">Analyse</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="pasteExampleBtn" data-action="paste-example" data-i18n="imp.pasteExample">Insert example</button>
+          <button type="button" class="btn btn-primary" id="pasteBtn" data-action="paste-parse" data-i18n="imp.pasteParse">Analyse</button>
         </div>
-        <p class="help" data-i18n="pasteHelp">Reads title, date, amount, merchant, order no., and return/warranty wording. Separate multiple documents with a --- line.</p>
+        <p class="help" data-i18n="imp.pasteHelp">Reads title, date, amount, merchant, order no., and return/warranty wording. Separate multiple documents with a --- line.</p>
       </div>
     </div>
   </div>
@@ -102,11 +110,11 @@
     <div class="modal-card modal-wide" role="document">
       <header class="modal-head">
         <div>
-          <h2 id="previewTitle" data-i18n="previewTitle">Print cover &amp; index preview</h2>
-          <p class="modal-sub" data-i18n="previewSub">Taxpayer name and case number are left blank. Fill them in after printing.</p>
+          <h2 id="previewTitle" data-i18n="imp.previewTitle">Print cover &amp; index preview</h2>
+          <p class="modal-sub" data-i18n="imp.previewSub">Taxpayer name and case number are left blank. Fill them in after printing.</p>
         </div>
         <div class="modal-head-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="previewPrintBtn" data-action="print-packet" data-i18n="printNow">Print / Save as PDF</button>
+          <button type="button" class="btn btn-primary btn-sm" id="previewPrintBtn" data-action="print-packet" data-i18n="imp.printNow">Print / Save as PDF</button>
           <button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button>
         </div>
       </header>
@@ -118,7 +126,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="drop-overlay" id="dropOverlay" hidden>
-    <div class="drop-overlay-card" data-i18n="dropOverlayText">Drop to analyse right away</div>
+    <div class="drop-overlay-card" data-i18n="imp.dropOverlay">Drop to analyse right away</div>
   </div>
 
   <script src="assets/engine.js"></script>
